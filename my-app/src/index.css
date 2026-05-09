@@ -1,0 +1,20 @@
+
+
+body, #root {
+  height: 100vh;
+  margin: 0;
+
+  background-image: url("https://images.unsplash.com/photo-1544025162-d76694265947");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  background-color: rgba(0,0,0,0.5);
+background-blend-mode: darken; 
+  
+
+
+  
+
+  color:white;
+}

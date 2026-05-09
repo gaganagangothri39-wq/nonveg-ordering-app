@@ -1,0 +1,32 @@
+.layout {
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: black;
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar p {
+  padding: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 10px;
+  background: #222;
+}
+
+.sidebar p:hover {
+  background: red;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}

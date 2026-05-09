@@ -1,0 +1,42 @@
+.login-container {
+  height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092");
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  color: rgb(255, 255, 255);
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #ff8008;
+  color: pink;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.link {
+  color: orange;
+  cursor: pointer;
+}

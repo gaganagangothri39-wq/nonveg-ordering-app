@@ -1,0 +1,134 @@
+/* Main Layout */
+
+.dashboard {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+/* Food Section */
+
+.food-section {
+  flex: 3;
+}
+
+.food-section h1 {
+  margin-bottom: 20px;
+}
+
+/* Food Grid */
+.food-grid {
+  flex: 3;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+
+}
+
+/* Food Card */
+
+.food-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.food-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.food-card h3,
+.food-card p {
+  margin-left: 10px;
+}
+.food-card button {
+  width: 100%;
+  padding: 10px;
+  background: orange;
+  border: none;
+  color: white;
+  border-radius: 8px;
+
+}
+
+/* Cart Section */
+
+.cart-section {
+  flex: 1;
+   background: #f5f5f5;
+  padding: 15px;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.cart-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Qty */
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.qty-box button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: orange;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Remove */
+
+.remove-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: none;
+  background: red;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Checkout */
+
+.checkout-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: green;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.order-btn {
+  width: 100%;
+  padding: 12px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}

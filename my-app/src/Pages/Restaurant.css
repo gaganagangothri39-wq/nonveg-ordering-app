@@ -1,0 +1,235 @@
+
+.restaurant {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: hwb(0 2% 94%);
+  min-height: 100vh;
+}
+
+/* Food Section */
+
+.food-section {
+  flex: 3;
+}
+
+/* Offer Banner */
+
+.offer-banner {
+  background: linear-gradient(to right, orange, red);
+  color: black;
+  padding: 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Search */
+
+.search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+}
+
+/* Food Grid */
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Food Card */
+.food-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+.food-card h3 {
+  position: absolute;
+  bottom: 55px;
+  left: 10px;
+  color: white;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.food-card p {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  color: yellow;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.food-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.food-card h3,
+.food-card p {
+  margin-left: 10px;
+  color: black;
+  font-weight: bold;
+}
+.food-card button {
+  margin: 10px;
+  padding: 10px;
+  width: 90%;
+  border: none;
+  background: orange;
+  color: rgb(17, 6, 6);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Cart */
+
+.cart-section {
+  flex: 1;
+  background: rgb(23, 6, 6);
+  padding: 15px;
+  border-radius: 15px;
+   color: black;
+}
+
+.cart-item {
+  display: flex;
+  gap: 10px;
+  background: #0c0505;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.cart-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Qty */
+
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-box button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: orange;
+  color: rgb(15, 6, 6);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Remove */
+
+.remove-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: none;
+  background: red;
+  color: rgb(8, 3, 3);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Checkout */
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: linear-gradient(
+    to right,
+    orange,
+    red
+  );
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.checkout-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(
+    to right,
+    red,
+    orange
+  );
+}
+.food-card h3,
+.food-card p {
+  color: black;
+  font-weight: bold;
+}
+
+.cart-section h2,
+.cart-section h3,
+.cart-section h4,
+.cart-section p {
+  color: black;
+}
+
+.food-card h3 {
+  text-shadow: 1px 1px 2px rgb(9, 18, 100);
+}
+.checkout-btn {
+  background: green;
+  color: white;
+}
+
+/* ✅ PASTE BELOW THIS */
+
+.food-card h3 {
+  position: absolute;
+  bottom: 55px;
+  left: 10px;
+  color: white;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.food-card p {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  color: yellow;
+  background: rgba(0,0,0,0.7);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+}
