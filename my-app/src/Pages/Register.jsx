@@ -1,50 +1,44 @@
-import "./Register.css";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+function Orders() {
 
-function Register() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const navigate = useNavigate();
-
-  const handleRegister = () => {
-    console.log("Register clicked", email, password);
-
-    if (!email || !password) {
-      alert("Fill all fields");
-      return;
-    }
-
-    const user = { email, password };
-    localStorage.setItem("user", JSON.stringify(user));
-
-    alert("Registered ✅");
-    navigate("/login");
-  };
+  const orders =
+    JSON.parse(localStorage.getItem("orders")) || [];
 
   return (
-    <div className="register-container">
-      <div className="register-box">
-        <h2>Register</h2>
+    <div>
 
-        <input
-          type="text"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+      <h1>📦 Orders</h1>
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+      {orders.map((item) => (
 
-        <button onClick={handleRegister}>Register</button>
-      </div>
+        <div
+          key={item.id}
+          style={{
+            display: "flex",
+            gap: "15px",
+            marginBottom: "15px"
+          }}
+        >
+
+          <img
+            src={item.image}
+            alt={item.name}
+            width="120"
+          />
+
+          <div>
+            <h3>{item.name}</h3>
+
+            <p>₹{item.price}</p>
+
+            <p>Qty: {item.qty}</p>
+          </div>
+
+        </div>
+
+      ))}
+
     </div>
   );
 }
 
-export default Register;
+export default Orders;

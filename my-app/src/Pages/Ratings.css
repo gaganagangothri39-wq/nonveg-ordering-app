@@ -1,0 +1,44 @@
+.ratings-page {
+
+  min-height: 100vh;
+
+  padding: 30px;
+
+  background: #111;
+
+  color: white;
+}
+
+.ratings-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 25px;
+}
+
+.rating-card {
+
+  background: white;
+
+  color: black;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  padding-bottom: 20px;
+}
+
+.rating-card img {
+
+  width: 100%;
+
+  height: 220px;
+
+  object-fit: cover;
+}

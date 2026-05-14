@@ -1,70 +1,22 @@
 .sidebar {
-  width: 240px;
+  width: 220px;
   height: 100vh;
-  background: linear-gradient(180deg, #1e1e2f, #2c2c54);
+  background: #111827;
   color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   padding: 20px;
 }
+
 .sidebar h2 {
   margin-bottom: 40px;
 }
+
+.sidebar p {
+  margin: 20px 0;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+}
+
 .sidebar p:hover {
   background: #ff6600;
-}
-
-/* Logo */
-.logo {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #ff8008;
-}
-
-/* Menu */
-.menu {
-  flex: 1;
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-/* Hover effect */
-.menu-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Active menu */
-.menu-item.active {
-  background: #ff8008;
-  color: white;
-  font-weight: bold;
-}
-
-/* Icon */
-.icon {
-  font-size: 18px;
-}
-
-/* Logout */
-.logout {
-  padding: 12px;
-  background: #ff4d4d;
-  text-align: center;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.logout:hover {
-  background: #ff1a1a;
 }

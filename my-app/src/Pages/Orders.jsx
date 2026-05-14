@@ -1,51 +1,55 @@
-import { useEffect, useState } from "react";
 import "./Orders.css";
+
 function Orders() {
 
-  const orders =
-    JSON.parse(
-      localStorage.getItem("orders")
-    ) || [];
+  const orders = JSON.parse(
 
-  const total =
-    JSON.parse(
-      localStorage.getItem("total")
-    ) || 0;
+    localStorage.getItem("orders")
+
+  ) || [];
 
   return (
 
-    <div>
-
-      <h1>📦 Orders</h1>
-
-      {orders.map((item) => (
-
-        <div key={item.id}>
-
-          <img
-            src={item.image}
-            alt={item.name}
-            width="100"
-          />
-
-          <h3>{item.name}</h3>
-
-          <p>Qty: {item.qty}</p>
-
-          <p>₹{item.price}</p>
-
-        </div>
-
-      ))}
-
-      <h2>Total: ₹{total}</h2>
+    <div className="orders-page">
 
       <h1>
-        ✅ Order Successful
+        📦 My Orders
       </h1>
+
+      <div className="orders-grid">
+
+        {orders.map((item, index) => (
+
+          <div
+            className="order-card"
+            key={index}
+          >
+
+            <img
+              src={item.image}
+              alt=""
+            />
+
+            <h2>
+              {item.name}
+            </h2>
+
+            <p>
+              ₹{item.price}
+            </p>
+
+            <span>
+              Qty: {item.qty}
+            </span>
+
+          </div>
+
+        ))}
+
+      </div>
 
     </div>
   );
 }
 
-export default Orders; 
+export default Orders;

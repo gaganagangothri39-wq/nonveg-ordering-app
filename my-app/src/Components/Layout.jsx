@@ -1,51 +1,82 @@
-import {
-  Outlet,
-  useNavigate
-} from "react-router-dom";
-
-import "./Layout.css";
+import { Outlet, useNavigate} from "react-router-dom";
 
 function Layout() {
 
-  const navigate = useNavigate();
+  const navigate =
+    useNavigate();
 
   return (
 
-    <div className="layout">
+    <div
+      style={{
+        display: "flex"
+      }}
+    >
 
       {/* Sidebar */}
-      <div className="sidebar">
+      <div
+        style={{
+          width: "250px",
+          background: "#111",
+          color: "white",
+          minHeight: "100vh",
+          padding: "20px"
+        }}
+      >
 
-        <h2>🍗 NonVeg App</h2>
+        <h2>
+          🍗 NonVeg App
+        </h2>
 
         <p
+          style={{
+            cursor: "pointer"
+          }}
           onClick={() =>
-            navigate("/dashboard")
+            navigate(
+              "/home/dashboard"
+            )
           }
         >
-          📊 Dashboard
+          🍗 Dashboard
         </p>
 
         <p
+          style={{
+            cursor: "pointer"
+          }}
           onClick={() =>
-            navigate("/restaurant")
-          }
-        >
-          🍗 Restaurants
-        </p>
-
-        <p
-          onClick={() =>
-            navigate("/orders")
+            navigate(
+              "/home/orders"
+            )
           }
         >
           📦 Orders
         </p>
+        <p
+  onClick={() =>
+    navigate("/home/wishlist")
+  }
+>
+  ❤️ Wishlist
+</p>
+
+<p
+  onClick={() =>
+   navigate("/home/ratings")
+  }
+>
+  ⭐ Ratings
+</p>
 
       </div>
 
-      {/* Page */}
-      <div className="content">
+      {/* Page Content */}
+      <div
+        style={{
+          flex: 1
+        }}
+      >
 
         <Outlet />
 

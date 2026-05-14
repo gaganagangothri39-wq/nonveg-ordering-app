@@ -1,13 +1,19 @@
-// src/pages/Dashboard.jsx
-
-import { useState } from "react";
+import { useState } from "react"
 import { useNavigate } from "react-router-dom";
+
 import "./Dashboard.css";
 
 function Dashboard() {
 
-  // 🔀 Navigation
+
   const navigate = useNavigate();
+  // ❤️ Wishlist
+const [wishlist, setWishlist] =
+  useState([]);
+
+  // ⭐ Ratings
+const [ratings, setRatings] =
+  useState({});
 
   // 🔍 Search
   const [search, setSearch] =
@@ -102,7 +108,7 @@ function Dashboard() {
 
   ];
 
-  // 🔍 Filter Food
+  // 🔍 Filter
   const filteredItems =
     items.filter((item) =>
 
@@ -113,7 +119,7 @@ function Dashboard() {
         )
     );
 
-  // ➕ Add To Cart
+  // ➕ Add Cart
   const addToCart = (item) => {
 
     const exist =
@@ -149,54 +155,6 @@ function Dashboard() {
     }
   };
 
-  // ➕ Increase Qty
-  const increaseQty = (id) => {
-
-    const updated =
-      cart.map((item) =>
-
-        item.id === id
-          ? {
-              ...item,
-              qty: item.qty + 1
-            }
-          : item
-      );
-
-    setCart(updated);
-  };
-
-  // ➖ Decrease Qty
-  const decreaseQty = (id) => {
-
-    const updated =
-      cart.map((item) =>
-
-        item.id === id &&
-        item.qty > 1
-
-          ? {
-              ...item,
-              qty: item.qty - 1
-            }
-
-          : item
-      );
-
-    setCart(updated);
-  };
-
-  // ❌ Delete Item
-  const removeItem = (id) => {
-
-    const updated =
-      cart.filter(
-        (item) => item.id !== id
-      );
-
-    setCart(updated);
-  };
-
   // 💰 Total
   const total =
     cart.reduce(
@@ -211,211 +169,297 @@ function Dashboard() {
 
   // 💳 Checkout
   const handleCheckout = () => {
+const handleCheckout = () => {
 
-    if (cart.length === 0) {
+  if (cart.length === 0) {
 
-      alert(
-        "Cart is Empty ❌"
-      );
+    alert("Cart is Empty ❌");
 
-      return;
-    }
+    return;
+  }
 
-    // 📦 Save Orders
-    localStorage.setItem(
-      "orders",
-      JSON.stringify(cart)
+  // Save cart
+  localStorage.setItem(
+    "orders",
+    JSON.stringify(cart)
+  );
+
+  navigate("/payment");
+};
+  
+
+    navigate(
+      "/home/payment"
+    );
+  };
+ const addToWishlist = (item) => {
+
+  const oldWishlist = JSON.parse(
+
+    localStorage.getItem("wishlist")
+
+  ) || [];
+
+  const exist = oldWishlist.find(
+
+    (i) => i.id === item.id
+  );
+
+  if (exist) {
+
+    alert(
+      "Already in Wishlist ❤️"
     );
 
-    // 💰 Save Total
+  } else {
+
+    const updated = [
+
+      ...oldWishlist,
+
+      item
+
+    ];
+
     localStorage.setItem(
-      "total",
-      JSON.stringify(total)
+
+      "wishlist",
+
+      JSON.stringify(updated)
     );
 
     alert(
-      "Order Confirmed ✅"
+      "Added To Wishlist ❤️"
     );
-
-    // 🔀 Payment Page
-    navigate("/payment");
   };
+handleRating(
+  item,
+  star
+)
+
+  const updated = {
+
+    ...ratings,
+
+    [item.id]: value
+  };
+
+  setRatings(updated);
+
+  const oldRatings = JSON.parse(
+
+    localStorage.getItem("ratings")
+
+  ) || [];
+
+  const filtered = oldRatings.filter(
+
+    (i) => i.id !== item.id
+  );
+
+  localStorage.setItem(
+
+    "ratings",
+
+    JSON.stringify([
+
+      ...filtered,
+
+      {
+        ...item,
+        rating: value
+      }
+
+    ])
+  );
+};
 
   return (
 
-    <div className="dashboard">
+   <div className="dashboard">
 
-      {/* 🍗 Food Section */}
-      <div className="food-section">
+  {/* SIDEBAR */}
+  <div className="sidebar">
 
-        {/* 🎁 Offer */}
-        <div className="offer-banner">
+    <div className="logo">
+      🍗 NonVeg App
+    </div>
 
-          🔥 Flat 50% OFF on
-          Chicken Biryani 🍗
+    <div className="menu">
+      🏠 Dashboard
+    </div>
 
+    <div className="menu">
+      📦 Orders
+    </div>
+
+  </div>
+
+  {/* CONTENT */}
+  <div className="content">
+
+    <div className="title">
+      🍗 NonVeg Foods
+    </div>
+
+    <input
+      className="search"
+      placeholder="Search Food..."
+    />
+
+    <div
+      style={{
+        display: "flex",
+        gap: "25px"
+      }}
+    >
+
+      {/* FOODS */}
+      <div className="food-grid">
+
+        {items.map((item) => (
+<div
+  className="food-card"
+  key={item.id}
+>
+
+  {/* IMAGE */}
+  <img
+    src={item.image}
+    alt={item.name}
+  />
+
+  {/* PRICE */}
+  <div className="price">
+    ₹{item.price}
+  </div>
+
+  {/* FOOD NAME */}
+  <h3 className="food-name">
+    {item.name}
+  </h3>
+
+  {/* ⭐ RATING */}
+  <div className="rating-box">
+
+    {[1,2,3,4,5].map((star) => (
+
+      <span
+
+        key={star}
+
+        onClick={() =>
+          handleRating(
+            item.id,
+            star
+          )
+        }
+
+        className={
+          ratings[item.id] >= star
+            ? "star active"
+            : "star"
+        }
+
+      >
+        ⭐
+      </span>
+
+    ))}
+
+  </div>
+
+  {/* BUTTONS */}
+  <div className="btn-box">
+
+    {/* CART */}
+    <button
+      className="add-btn"
+      onClick={() =>
+        addToCart(item)
+      }
+    >
+      Add To Cart 🛒
+    </button>
+
+    {/* WISHLIST */}
+    <button
+      className="wish-btn"
+      onClick={() =>
+        addToWishlist(item)
+      }
+    >
+      ❤️ Wishlist
+    </button>
+
+  </div>
+
+</div>
+        ))}
         </div>
 
-        {/* 🔍 Search */}
-        <div className="search-box">
-
-          <input
-            type="text"
-            placeholder="Search Food..."
-            value={search}
-            onChange={(e) =>
-              setSearch(
-                e.target.value
-              )
-            }
-          />
-
-        </div>
-
-        {/* 🍗 Food Grid */}
-        <div className="food-grid">
-
-          {filteredItems.map(
-            (item) => (
-
-              <div
-                className="food-card"
-                key={item.id}
-              >
-
-                <img
-                  src={item.image}
-                  alt={item.name}
-                />
-
-                <h3>
-                  {item.name}
-                </h3>
-
-                <p>
-                  ₹{item.price}
-                </p>
-
-                <button
-                  onClick={() =>
-                    addToCart(item)
-                  }
-                >
-                  Add To Cart 🛒
-                </button>
-
-              </div>
-
-            )
-          )}
-
-        </div>
-
-      </div>
-
-      {/* 🛒 Cart */}
+      {/* CART */}
       <div className="cart-section">
 
-        <h2>
-          🛒 Cart
-        </h2>
+        <div className="cart-title">
+          🛒 My Cart
+        </div>
 
-        {cart.length === 0 ? (
+        {cart.map((item) => (
 
-          <p>
-            Cart is Empty
-          </p>
+          <div
+            className="cart-item"
+            key={item.id}
+          >
 
-        ) : (
+            <img
+              src={item.image}
+              alt=""
+            />
 
-          cart.map((item) => (
+            <div className="cart-info">
 
-            <div
-              className="cart-item"
-              key={item.id}
-            >
+              <h4>
+                {item.name}
+              </h4>
 
-              <img
-                src={item.image}
-                alt={item.name}
-                className="cart-image"
-              />
-
-              <div>
-
-                <h4>
-                  {item.name}
-                </h4>
-
-                <p>
-                  ₹{item.price}
-                </p>
-
-                {/* Qty */}
-                <div className="qty-box">
-
-                  <button
-                    onClick={() =>
-                      decreaseQty(
-                        item.id
-                      )
-                    }
-                  >
-                    -
-                  </button>
-
-                  <span>
-                    {item.qty}
-                  </span>
-
-                  <button
-                    onClick={() =>
-                      increaseQty(
-                        item.id
-                      )
-                    }
-                  >
-                    +
-                  </button>
-
-                </div>
-
-                {/* Delete */}
-                <button
-                  className="remove-btn"
-                  onClick={() =>
-                    removeItem(
-                      item.id
-                    )
-                  }
-                >
-                  Delete ❌
-                </button>
-
-              </div>
+              <p>
+                ₹{item.price}
+              </p>
 
             </div>
 
-          ))
+          </div>
 
-        )}
+        ))}
 
-        {/* 💰 Total */}
-        <h3>
-          Total: ₹{total}
-        </h3>
+        <div className="total">
 
-        {/* 💳 Checkout */}
+          Total ₹{total}
+
+        </div>
         <button
-          className="checkout-btn"
-          onClick={handleCheckout}
-        >
-          Checkout 💳
-        </button>
+  onClick={() =>
+    addToCart(item)
+  }
+>
+  
+</button>
+<button
+  className="checkout-btn"
+  onClick={handleCheckout}
+>
+  Checkout 💳
+</button>
+        
 
       </div>
 
     </div>
+
+  </div>
+
+</div>
   );
 }
 
