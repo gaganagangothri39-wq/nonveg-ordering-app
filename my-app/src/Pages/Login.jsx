@@ -1,53 +1,49 @@
-import "./Login.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
   const navigate = useNavigate();
 
-  const user={email:"gagana@gmail.com",password:"1234"}
   const handleLogin = () => {
-    console.log("Login clicked", email, password);
-
-    // const user = JSON.parse(localStorage.getItem("user"));
-    console.log("Stored user:", user);
-
-    if (!user) {
-      alert("No user found! Register first.");
-      return;
-    }
-
-    if (email === user.email && password === user.password) {
+    if (email === "admin@gmail.com" && password === "1234") {
       alert("Login Success ✅");
-      navigate("/home");
+      navigate("/dashboard");
     } else {
-      alert("Invalid Credentials ❌");
+      alert("Invalid Email or Password ❌");
     }
   };
 
   return (
     <div className="login-container">
+
       <div className="login-box">
-        <h2>Login</h2>
+
+        <h2>🍗 NonVeg Login</h2>
 
         <input
-          type="text"
-          placeholder="Email"
+          type="email"
+          placeholder="Enter Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
           type="password"
-          placeholder="Password"
+          placeholder="Enter Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button onClick={handleLogin}>Login</button>
+        <button onClick={handleLogin}>
+          Login
+        </button>
+
       </div>
+
     </div>
   );
 }

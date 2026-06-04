@@ -1,46 +1,36 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Home from "./pages/Home";
+import { Routes, Route } from "react-router-dom";
 
-import Payment from "./pages/Payment";
-import Layout from "./components/Layout";
-import Dashboard from "./pages/Dashboard";
-import Wishlist from "./pages/Wishlist";
+import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AdminLogin from "./pages/AdminLogin";
+import Dashboard from "./pages/Dashboard";
+import Layout from "./components/Layout";
+import Cart from "./pages/Cart";
+import Payment from "./pages/Payment";
+import Success from "./pages/Success";
 import Orders from "./pages/Orders";
-import Ratings from "./pages/Ratings";
-import Recipes from "./pages/Recipes";
-import Restaurant from "./pages/Restaurant";
-import OrderHistory from "./pages/OrderHistory";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
+      {/* Public routes */}
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/admin" element={<AdminLogin />} />
 
-        {/* Login/Register */}
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-
-        {/* Layout */}
-        <Route path="/home" element={<Layout />} >
-          <Route index element={<Navigate to="dashboard" />} />
-          <Route path="dashboard" element={<Dashboard />} />
-         <Route path="wishlist"element={<Wishlist />} />
-          <Route path="orders" element={<Orders />} />
-           <Route path="ratings"element={<Ratings />} />
-          <Route path="payment" element={<Payment/>} />
-           <Route path="recipes" element={<Recipes/>} />
-          <Route path="restaurant" element={<Restaurant/>} />
-          <Route path="orders" element={<OrderHistory />} />
-          
-  
-          
-        </Route>
-
-      </Routes>
-    </BrowserRouter>
+      {/* Protected / Layout routes */}
+      <Route path="/" element={<Layout />}>
+       <Route path="/cart" element={<Cart />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/orders" element={<Orders />} />
+          <Route path="/payment" element={<Payment />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/success" element={<Success />} />
+      </Route>
+    </Routes>
   );
 }
 

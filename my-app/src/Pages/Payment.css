@@ -1,86 +1,88 @@
 .payment-page {
+  height: 100vh;
 
   display: flex;
+
   justify-content: center;
+
   align-items: center;
 
-  min-height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200");
 
   background-size: cover;
+
+  background-position: center;
 }
 
 .payment-box {
+  width: 420px;
 
-  width: 400px;
+  padding: 35px;
 
-  background: white;
+  border-radius: 25px;
 
-  padding: 30px;
+  background: rgba(0,0,0,0.7);
 
-  border-radius: 15px;
-
-  box-shadow:
-    0 0 10px rgba(0,0,0,0.3);
-}
-
-.payment-box h1 {
-
-  color: black;
-
-  text-align: center;
-
-  margin-bottom: 20px;
-}
-
-.payment-box p {
-
-  color: black;
-
-  font-size: 18px;
-}
-
-.payment-box label {
-
-  display: block;
-
-  color: black;
-
-  font-size: 18px;
-
-  margin-top: 15px;
-
-  cursor: pointer;
-}
-
-.payment-box input {
-
-  margin-right: 10px;
-
-  transform: scale(1.2);
-}
-
-.pay-btn {
-
-  width: 100%;
-
-  padding: 15px;
-
-  margin-top: 25px;
-
-  background: green;
+  backdrop-filter: blur(10px);
 
   color: white;
 
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.payment-box h1 {
+  text-align: center;
+
+  margin-bottom: 25px;
+
+  color: orange;
+}
+
+.payment-option {
+  margin-bottom: 20px;
+
+  font-size: 18px;
+}
+
+.payment-box input[type="text"] {
+  width: 100%;
+
+  padding: 14px;
+
+  margin-bottom: 15px;
+
   border: none;
 
-  border-radius: 10px;
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 16px;
+}
+
+.payment-box button {
+  width: 100%;
+
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: orange;
+
+  color: white;
 
   font-size: 20px;
 
   cursor: pointer;
+
+  
+  transition: 0.3s;
 }
 
-.pay-btn:hover {
+.payment-box button:hover {
+  background: darkorange;
 
-  background: darkgreen;
+  transform: scale(1.03);
 }

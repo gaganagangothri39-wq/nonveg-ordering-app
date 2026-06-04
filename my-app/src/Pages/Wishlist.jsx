@@ -1,46 +1,78 @@
+import { useEffect, useState } from "react";
 import "./Wishlist.css";
 
 function Wishlist() {
 
-  const wishlist = JSON.parse(
+  const [wishlist, setWishlist] = useState([]);
 
-    localStorage.getItem("wishlist")
+  useEffect(() => {
 
-  ) || [];
+    const data = JSON.parse(
+      localStorage.getItem("wishlist")
+    ) || [];
+
+    setWishlist(data);
+
+  }, []);
+
+  // REMOVE ITEM
+  const removeItem = (id) => {
+
+    const updated = wishlist.filter(
+      (item) => item.id !== id
+    );
+
+    setWishlist(updated);
+
+    localStorage.setItem(
+      "wishlist",
+      JSON.stringify(updated)
+    );
+  };
 
   return (
 
     <div className="wishlist-page">
 
-      <h1>
-        ❤️ Wishlist
-      </h1>
+      <h1>❤️ Wishlist</h1>
 
-      <div className="wishlist-grid">
+      <div className="wishlist-container">
 
-        {wishlist.map((item, index) => (
+        {wishlist.length === 0 ? (
 
-          <div
-            className="wishlist-card"
-            key={index}
-          >
+          <h2>No Wishlist Items</h2>
 
-            <img
-              src={item.image}
-              alt=""
-            />
+        ) : (
 
-            <h2>
-              {item.name}
-            </h2>
+          wishlist.map((item) => (
 
-            <p>
-              ₹{item.price}
-            </p>
+            <div
+              className="wishlist-card"
+              key={item.id}
+            >
 
-          </div>
+              <img
+                src={item.image}
+                alt={item.name}
+              />
 
-        ))}
+              <h2>{item.name}</h2>
+
+              <p>₹ {item.price}</p>
+
+              <button
+                onClick={() =>
+                  removeItem(item.id)
+                }
+              >
+                Remove ❌
+              </button>
+
+            </div>
+
+          ))
+
+        )}
 
       </div>
 

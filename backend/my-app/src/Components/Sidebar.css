@@ -1,0 +1,22 @@
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #111827;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 40px;
+}
+
+.sidebar p {
+  margin: 20px 0;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.sidebar p:hover {
+  background: #ff6600;
+}

@@ -1,34 +1,35 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import "./Payment.css";
 
 function Payment() {
 
-  // 💳 Payment Method
-  const [method, setMethod] =
+  const navigate = useNavigate();
+
+  const [paymentMethod, setPaymentMethod] =
     useState("");
 
-  // ✅ Pay Function
   const handlePayment = () => {
 
-    if (!method) {
+    if (paymentMethod === "") {
 
-      alert(
-        "Please Select Payment Method ❌"
-      );
+      alert("Please Select Payment Method ❌");
 
       return;
     }
 
-    alert(
-  `🎉 Order Successfully Placed ✅
+    if (paymentMethod === "cod") {
 
-💳 Payment Method:
-${method}
+      alert("Order Placed Successfully 🚚");
 
-🍗 Your food is being prepared`
-);
-  
+    } else {
+
+      alert("Online Payment Successful ✅");
+    }
+
+    localStorage.removeItem("cart");
+
+    navigate("/success");
   };
 
   return (
@@ -37,82 +38,70 @@ ${method}
 
       <div className="payment-box">
 
-        <h1>
-          💳 Payment
-        </h1>
-
-        {/* ONLINE PAYMENT */}
-        <label>
-
-          <input
-            type="radio"
-            name="payment"
-            value="Online Payment"
-            checked={
-              method ===
-              "Online Payment"
-            }
-            onChange={(e) =>
-              setMethod(
-                e.target.value
-              )
-            }
-          />
-
-          Online Payment
-
-        </label>
+        <h1>💳 Payment</h1>
 
         {/* CASH ON DELIVERY */}
-        <label>
+        <div className="payment-option">
 
           <input
             type="radio"
             name="payment"
-            value="Cash On Delivery"
-            checked={
-              method ===
-              "Cash On Delivery"
-            }
+            value="cod"
             onChange={(e) =>
-              setMethod(
-                e.target.value
-              )
+              setPaymentMethod(e.target.value)
             }
           />
 
-          Cash On Delivery
+          <label>
+            Cash On Delivery 🚚
+          </label>
 
-        </label>
+        </div>
 
-        {/* CARD PAYMENT */}
-        <label>
+        {/* ONLINE PAYMENT */}
+        <div className="payment-option">
 
           <input
             type="radio"
             name="payment"
-            value="Card Payment"
-            checked={
-              method ===
-              "Card Payment"
-            }
+            value="online"
             onChange={(e) =>
-              setMethod(
-                e.target.value
-              )
+              setPaymentMethod(e.target.value)
             }
           />
 
-          Card Payment
+          <label>
+            Online Payment 💳
+          </label>
 
-        </label>
+        </div>
 
-        {/* BUTTON */}
-        <button
-          className="pay-btn"
-          onClick={handlePayment}
-        >
-          Pay Now 💰
+        {/* ONLINE INPUTS */}
+        {paymentMethod === "online" && (
+
+          <div>
+
+            <input
+              type="text"
+              placeholder="Enter Card Number"
+            />
+
+            <input
+              type="text"
+              placeholder="Enter Name"
+            />
+
+            <input
+              type="text"
+              placeholder="Enter CVV"
+            />
+
+          </div>
+
+        )}
+
+        <button onClick={handlePayment}>
+          Confirm Order
         </button>
 
       </div>

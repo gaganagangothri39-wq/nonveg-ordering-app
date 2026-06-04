@@ -1,465 +1,214 @@
-import { useState } from "react"
-import { useNavigate } from "react-router-dom";
-
+import { useState } from "react";
 import "./Dashboard.css";
 
 function Dashboard() {
 
+const foods = [
+  {
+    id: 1,
+    name: "Chicken Fry",
+    price: 180,
+    image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500",
+  },
 
-  const navigate = useNavigate();
-  // ❤️ Wishlist
-const [wishlist, setWishlist] =
-  useState([]);
+  {
+    id: 2,
+    name: "Mutton Biryani",
+    price: 250,
+    image: "https://images.unsplash.com/photo-1701579231349-d7459c40919d?w=500",
+  },
 
-  // ⭐ Ratings
-const [ratings, setRatings] =
-  useState({});
+  {
+    id: 3,
+    name: "Fish Fry",
+    price: 220,
+    image: "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=500",
+  },
 
-  // 🔍 Search
-  const [search, setSearch] =
-    useState("");
+  {
+    id: 4,
+    name: "Chicken Wings",
+    price: 190,
+    image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=500",
+  },
 
-  // 🛒 Cart
-  const [cart, setCart] =
-    useState([]);
+  {
+    id: 5,
+    name: "Prawns Fry",
+    price: 300,
+    image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500",
+  },
 
-  // 🍗 Food Items
-  const items = [
+  {
+    id: 6,
+    name: "Grill Chicken",
+    price: 350,
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500",
+  },
 
-    {
-      id: 1,
-      name: "Chicken Fry",
-      price: 220,
-      image:
-        "https://images.unsplash.com/photo-1604503468506-a8da13d82791"
-    },
+  {
+    id: 7,
+    name: "Chicken Kabab",
+    price: 170,
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=500",
+  },
 
-    {
-      id: 2,
-      name: "Fish Fry",
-      price: 250,
-      image:
-        "https://images.unsplash.com/photo-1544025162-d76694265947"
-    },
+  {
+    id: 8,
+    name: "Egg Fried Rice",
+    price: 150,
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500",
+  },
+{
+  id: 9,
+  name: "Sea Food Combo",
+  price: 450,
+  image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500"
+},
+  
 
-    {
-      id: 3,
-      name: "Mutton Fry",
-      price: 320,
-      image:
-        "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd"
-    },
+  {
+    id: 10,
+    name: "Tandoori Chicken",
+    price: 320,
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500",
+  },
+];
+  
 
-    {
-      id: 4,
-      name: "Chicken Biryani",
-      price: 280,
-      image:
-        "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a"
-    },
+  // CART STATE
+  const [cart, setCart] = useState([]);
 
-    {
-      id: 5,
-      name: "Grilled Chicken",
-      price: 350,
-      image:
-        "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b"
-    },
-
-    {
-      id: 6,
-      name: "Prawns Fry",
-      price: 300,
-      image:
-        "https://images.unsplash.com/photo-1562967916-eb82221dfb92"
-    },
-
-    {
-      id: 7,
-      name: "Chicken Kebab",
-      price: 260,
-      image:
-        "https://images.unsplash.com/photo-1529042410759-befb1204b468"
-    },
-
-    {
-      id: 8,
-      name: "Egg Curry",
-      price: 180,
-      image:
-        "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"
-    },
-
-    {
-      id: 9,
-      name: "Fish Curry",
-      price: 290,
-      image:
-        "https://images.unsplash.com/photo-1625943555419-56a2cb596640"
-    },
-
-    {
-      id: 10,
-      name: "Mutton Biryani",
-      price: 360,
-      image:
-        "https://images.unsplash.com/photo-1701579231305-d84d8af9a3fd"
-    }
-
-  ];
-
-  // 🔍 Filter
-  const filteredItems =
-    items.filter((item) =>
-
-      item.name
-        .toLowerCase()
-        .includes(
-          search.toLowerCase()
-        )
-    );
-
-  // ➕ Add Cart
+  // ADD TO CART
   const addToCart = (item) => {
 
-    const exist =
-      cart.find(
-        (i) => i.id === item.id
-      );
+    const exist = cart.find((x) => x.id === item.id);
 
     if (exist) {
 
-      const updated =
-        cart.map((i) =>
+      const updatedCart = cart.map((x) =>
+        x.id === item.id
+          ? { ...x, qty: x.qty + 1 }
+          : x
+      );
 
-          i.id === item.id
-            ? {
-                ...i,
-                qty: i.qty + 1
-              }
-            : i
-        );
+      setCart(updatedCart);
 
-      setCart(updated);
+      localStorage.setItem(
+        "cart",
+        JSON.stringify(updatedCart)
+      );
 
     } else {
 
-      setCart([
-        ...cart,
-        {
-          ...item,
-          qty: 1
-        }
-      ]);
+      const newCart = [...cart, { ...item, qty: 1 }];
 
+      setCart(newCart);
+
+      localStorage.setItem(
+        "cart",
+        JSON.stringify(newCart)
+      );
     }
+
+    // SUCCESS ALERT
+    alert(item.name + " Added To Cart 🛒");
   };
 
-  // 💰 Total
-  const total =
-    cart.reduce(
-
-      (sum, item) =>
-
-        sum +
-        item.price * item.qty,
-
-      0
-    );
-
-  // 💳 Checkout
-  const handleCheckout = () => {
-const handleCheckout = () => {
-
-  if (cart.length === 0) {
-
-    alert("Cart is Empty ❌");
-
-    return;
-  }
-
-  // Save cart
-  localStorage.setItem(
-    "orders",
-    JSON.stringify(cart)
+  // TOTAL PRICE
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
   );
-
-  navigate("/payment");
-};
-  
-
-    navigate(
-      "/home/payment"
-    );
-  };
- const addToWishlist = (item) => {
+  const addToWishlist = (item) => {
 
   const oldWishlist = JSON.parse(
-
     localStorage.getItem("wishlist")
-
   ) || [];
 
   const exist = oldWishlist.find(
-
-    (i) => i.id === item.id
+    (x) => x.id === item.id
   );
 
   if (exist) {
 
-    alert(
-      "Already in Wishlist ❤️"
-    );
+    alert("Already In Wishlist ❤️");
 
-  } else {
+    return;
+  }
 
-    const updated = [
-
-      ...oldWishlist,
-
-      item
-
-    ];
-
-    localStorage.setItem(
-
-      "wishlist",
-
-      JSON.stringify(updated)
-    );
-
-    alert(
-      "Added To Wishlist ❤️"
-    );
-  };
-handleRating(
-  item,
-  star
-)
-
-  const updated = {
-
-    ...ratings,
-
-    [item.id]: value
-  };
-
-  setRatings(updated);
-
-  const oldRatings = JSON.parse(
-
-    localStorage.getItem("ratings")
-
-  ) || [];
-
-  const filtered = oldRatings.filter(
-
-    (i) => i.id !== item.id
-  );
+  const updatedWishlist = [
+    ...oldWishlist,
+    item,
+  ];
 
   localStorage.setItem(
-
-    "ratings",
-
-    JSON.stringify([
-
-      ...filtered,
-
-      {
-        ...item,
-        rating: value
-      }
-
-    ])
+    "wishlist",
+    JSON.stringify(updatedWishlist)
   );
+
+  alert(item.name + " Added To Wishlist ❤️");
 };
 
   return (
 
-   <div className="dashboard">
+    <div className="dashboard">
 
-  {/* SIDEBAR */}
-  <div className="sidebar">
+      {/* FOOD SECTION */}
+      <div className="food-container">
 
-    <div className="logo">
-      🍗 NonVeg App
-    </div>
+        {foods.map((item) => (
 
-    <div className="menu">
-      🏠 Dashboard
-    </div>
+          <div className="food-card" key={item.id}>
 
-    <div className="menu">
-      📦 Orders
-    </div>
+            <img src={item.image} alt={item.name} />
 
-  </div>
+            <h2>{item.name}</h2>
 
-  {/* CONTENT */}
-  <div className="content">
+            <p>₹ {item.price}</p>
 
-    <div className="title">
-      🍗 NonVeg Foods
-    </div>
-
-    <input
-      className="search"
-      placeholder="Search Food..."
-    />
-
-    <div
-      style={{
-        display: "flex",
-        gap: "25px"
-      }}
-    >
-
-      {/* FOODS */}
-      <div className="food-grid">
-
-        {items.map((item) => (
-<div
-  className="food-card"
-  key={item.id}
->
-
-  {/* IMAGE */}
-  <img
-    src={item.image}
-    alt={item.name}
-  />
-
-  {/* PRICE */}
-  <div className="price">
-    ₹{item.price}
-  </div>
-
-  {/* FOOD NAME */}
-  <h3 className="food-name">
-    {item.name}
-  </h3>
-
-  {/* ⭐ RATING */}
-  <div className="rating-box">
-
-    {[1,2,3,4,5].map((star) => (
-
-      <span
-
-        key={star}
-
-        onClick={() =>
-          handleRating(
-            item.id,
-            star
-          )
-        }
-
-        className={
-          ratings[item.id] >= star
-            ? "star active"
-            : "star"
-        }
-
-      >
-        ⭐
-      </span>
-
-    ))}
-
-  </div>
-
-  {/* BUTTONS */}
-  <div className="btn-box">
-
-    {/* CART */}
-    <button
-      className="add-btn"
-      onClick={() =>
-        addToCart(item)
-      }
-    >
-      Add To Cart 🛒
-    </button>
-
-    {/* WISHLIST */}
-    <button
-      className="wish-btn"
-      onClick={() =>
-        addToWishlist(item)
-      }
-    >
-      ❤️ Wishlist
-    </button>
-
-  </div>
-
-</div>
-        ))}
-        </div>
-
-      {/* CART */}
-      <div className="cart-section">
-
-        <div className="cart-title">
-          🛒 My Cart
-        </div>
-
-        {cart.map((item) => (
-
-          <div
-            className="cart-item"
-            key={item.id}
-          >
-
-            <img
-              src={item.image}
-              alt=""
-            />
-
-            <div className="cart-info">
-
-              <h4>
-                {item.name}
-              </h4>
-
-              <p>
-                ₹{item.price}
-              </p>
-
-            </div>
+            <button onClick={() => addToCart(item)}>
+              Add To Cart 🛒
+            </button>
 
           </div>
 
         ))}
 
-        <div className="total">
+      </div>
 
-          Total ₹{total}
+      {/* CART SECTION */}
+      <div className="cart-section">
 
-        </div>
-        <button
-  onClick={() =>
-    addToCart(item)
-  }
->
-  
-</button>
-<button
-  className="checkout-btn"
-  onClick={handleCheckout}
->
-  Checkout 💳
-</button>
-        
+        <h2>🛒 Cart</h2>
+
+        {cart.length === 0 ? (
+          <p>No Items Added</p>
+        ) : (
+
+          cart.map((item) => (
+
+            <div className="cart-item" key={item.id}>
+
+              <h4>{item.name}</h4>
+
+              <p>
+                ₹ {item.price} × {item.qty}
+              </p>
+
+            </div>
+
+          ))
+
+        )}
+
+        <hr />
+
+        <h3>Total: ₹ {total}</h3>
 
       </div>
 
     </div>
-
-  </div>
-
-</div>
   );
 }
 

@@ -5,32 +5,38 @@ function Sidebar() {
 
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const logout = () => {
+
     localStorage.removeItem("user");
 
     navigate("/login");
   };
 
   return (
+
     <div className="sidebar">
 
-      <h2>🍗 NonVeg App</h2>
+      <h1>🍗 NonVeg App</h1>
 
-      <p onClick={() => navigate("/app/dashboard")}>
-        🍴 Restaurants
-      </p>
+      <button onClick={() => navigate("/dashboard")}>
+        🏠 Dashboard
+      </button>
 
-      <p onClick={() => navigate("/app/orders")}>
+      <button onClick={() => navigate("/orders")}>
         📦 Orders
-      </p>
+      </button>
 
-      <p onClick={() => navigate("/app/payment")}>
+      <button onClick={() => navigate("/wishlist")}>
+        ❤️ Wishlist
+      </button>
+
+      <button onClick={() => navigate("/payment")}>
         💳 Payment
-      </p>
+      </button>
 
-      <p onClick={handleLogout}>
+      <button onClick={logout}>
         🚪 Logout
-      </p>
+      </button>
 
     </div>
   );

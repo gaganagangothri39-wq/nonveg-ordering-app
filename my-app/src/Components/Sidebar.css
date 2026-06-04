@@ -1,22 +1,31 @@
 .sidebar {
   width: 220px;
   height: 100vh;
-  background: #111827;
+  background: #1f1f1f;
   color: white;
   padding: 20px;
 }
 
 .sidebar h2 {
-  margin-bottom: 40px;
+  color: orange;
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-.sidebar p {
-  margin: 20px 0;
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #333;
+  border-radius: 10px;
   cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
+  transition: 0.3s;
 }
 
-.sidebar p:hover {
-  background: #ff6600;
+.sidebar li:hover {
+  background: orange;
 }
